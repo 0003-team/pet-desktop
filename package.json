@@ -1,0 +1,70 @@
+{
+  "name": "pet-desktop",
+  "version": "1.0.0-beta.1",
+  "private": true,
+  "author": "0003 Team <contact@ali0003.ir>",
+  "homepage": "https://github.com/0003-team/pet-desktop",
+  "description": "PetDesktop — Interactive 3D Desktop Cat Pet (featuring Davood) that walks, naps, perches on open app windows, chases lasers, and tracks Pomodoro focus sessions",
+  "main": "dist-electron/main.cjs",
+  "scripts": {
+    "dev:web": "vite",
+    "build:web": "vite build",
+    "build:electron": "tsc -p tsconfig.electron.json && node scripts/rename-cjs.mjs",
+    "build": "npm run build:web && npm run build:electron",
+    "start": "npm run build && electron .",
+    "pack:win": "npm run build && electron-builder --win portable nsis --publish never",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.electron.json --noEmit",
+    "test": "vitest run"
+  },
+  "build": {
+    "appId": "ir.ali0003.petdesktop",
+    "productName": "PetDesktop",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "portable": {
+      "artifactName": "PetDesktop-${version}-Windows-Portable-x64.exe"
+    },
+    "nsis": {
+      "artifactName": "PetDesktop-${version}-Windows-Setup-x64.exe",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "dependencies": {
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.21",
+    "@types/react": "^19.1.4",
+    "@types/react-dom": "^19.1.4",
+    "@vitejs/plugin-react": "^4.5.0",
+    "electron": "^35.2.1",
+    "electron-builder": "^26.0.12",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vitest": "^3.1.4"
+  }
+}
